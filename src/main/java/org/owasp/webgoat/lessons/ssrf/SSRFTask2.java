@@ -46,7 +46,7 @@ public class SSRFTask2 extends AssignmentEndpoint {
   }
 
   protected AttackResult furBall(String url) {
-    if (url.matches("http://ifconfig.pro")) {
+    if (isValidUrl(url)) {
       String html;
       try (InputStream in = new URL(url).openStream()) {
         html =
@@ -68,5 +68,9 @@ public class SSRFTask2 extends AssignmentEndpoint {
 
   private AttackResult getFailedResult(String errorMsg) {
     return failed(this).feedback("ssrf.failure").output(errorMsg).build();
+  }
+
+  private boolean isValidUrl(String url) {
+    return "http://ifconfig.pro".equals(url);
   }
 }
